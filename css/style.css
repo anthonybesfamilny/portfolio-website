@@ -1,216 +1,184 @@
+@font-face {
+    font-family: "Tomorrow";
+    src: url('/fonts/Tomorrow-Regular.ttf') format('truetype');
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
 }
 
+html,
 body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+    width: 100%;
+    font-family: "Tomorrow";
+    color: white;
+}
+
+html {
+    background-color: hsl(0, 0%, 20%);
 }
 
 main {
-    flex: 1;
-}
-
-.hidden {
-    display: none;
-}
-
-/* nav */
-nav {
-    height: 150px;
-
+    height: auto;
+    min-height: 100vh;
+    margin-top: 150px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    background-color: cadetblue;
 }
 
-/* add recipe */
-#add-recipe {
-    height: 200px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    gap: 20px;
-}
-
-/* recipe form */
-#recipe-form-container {
+#bg {
+    position: fixed;
+    z-index: -1;
+    top: 0;
     height: 100%;
     width: 100%;
-
-    position: fixed;
-    top: 0;
-
-    display: none;
-    justify-content: center;
-    align-items: center;
-
-    background-color: hsla(0, 0%, 0%, 0.5);
-}
-
-#recipe-form {
-    height: 700px;
-    width: 600px;
-    padding: 10px;
-
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-
-    box-sizing: border-box;
-
-    background-color: hsl(0 0 90);
-    box-shadow: 0 0 20px 3px;
-    border-radius: 15px;
-    border: solid hsl(0 0 0);
-
-    overflow-y: auto;
-}
-
-#recipe-form-content {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#recipe-form-content > section {
-    gap: 5px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.form-textarea {
-    max-width: 550px;
-    min-width: 550px;
-    width: 100%;
-    min-height: 70px;
-    height: 70px;
-}
-
-/* recipe form shadow */
-.scroll-shadow {
-    width: 594px;
-    height: 50px;
-
-    position: fixed;
-    display: flex;
-    align-self: center;
-
-    transform: translateY(634px);
+    background-image: url('/images/retro-screen2.png');
+    background-size: 150px;
+    user-select: none;
     pointer-events: none;
-    /* background-color: cyan; */
-    border-radius: 0 0 10px 10px;
-    background: linear-gradient(transparent, hsl(0 0 50));
-    opacity: 0;
-    transition: opacity 0.2s ease;
 }
 
-.scroll-shadow-top {
-    width: 594px;
-    height: 50px;
-
-    position: fixed;
-    display: flex;
-    align-self: center;
-
-    transform: translateY(-10px);
-    pointer-events: none;
-    /* background-color: cyan; */
-    border-radius: 10px 10px 0 0;
-    background: linear-gradient(hsl(0 0 50), transparent);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+/* Font */
+h1 {
+    font-size: 40px;
 }
 
-/* recipe holder */
-#recipes {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-#recipe-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-#recipes h1 {
-    padding: 20px;
-}
-
-/* recipe box */
-.recipe-box {
-    margin: 10px;
-    padding: 10px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    background-color: hsl(0 0 90);
-    border: solid hsl(0 0 0);
-    border-radius: 15px;
-
-    cursor: pointer;
-}
-
-.recipe-box:hover {
-    background-color: hsl(0 0 100);
-}
-
-/* buttons */
-#submit-button {
-    margin-bottom: 15px;
-}
-
-.close-button {
-    position: fixed;
-    top: 50px;
-    right: 50px;
-}
-
-.button {
-    height: 50px;
-    width: 50px;
-
-    background-color: hsl(0 0 90);
-    border-radius: 10px;
-    border: solid hsl(0 0 0);
+p {
     font-size: 20px;
-
-    cursor: pointer;
 }
 
-.button:hover {
-    background-color: hsl(0 0 100);
+a {
+    font-size: 30px;
+    color: hsl(0 0 100);
+    text-decoration: none;
 }
 
-/* footer */
-footer {
-    width: 100%;
-    height: 100px;
+a:hover {
+    color: hsl(0 0 100);
+    text-decoration: underline;
+}
 
-    /* position: fixed; */
-    bottom: 0;
+/* Nav */
+#menu-toggle {
+    display: none;
+}
 
+.menu-button {
+    position: fixed;
+    z-index: 3;
     display: flex;
-    flex-direction: column;
+    align-content: center;
+    height: 100px;
+    right:70px;
+    top: 10px;
+    cursor: pointer;
+    user-select: none;
+    display: none;
+}
+
+#navbar {
+    position: fixed;
+    width: 100%;
+    height: 150px;
+    top: 15px;
+    padding-left: 20px;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 50px;
+    transform: rotate(1deg);
+}
+
+#navbar-bg {
+    position: fixed;
+    z-index: 2;
+    width: 110%;
+    left: -5px;
+    height: 150px;
+    top: -20px;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 50px;
+    transition: top 0.3s, right 0.3s;
+    background-color: hsl(0, 88%, 44%);
+    transform: rotate(-1deg);
+}
+
+/* Footer */
+footer {
+    display: flex;
+    position: relative;
+    height: 200px;
     justify-content: center;
     align-items: center;
+    padding-top: 70px;
+    box-sizing: border-box;
+    color: white;
+    z-index: 1;
+    overflow: hidden;
+}
 
-    background-color: cadetblue;
+#footer-border {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    transform: translateY(45px) rotate(-1.5deg);
+    background-image: url('/images/footer-border.png');
+    background-size: 100% 300px;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+#footer-bg {
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    height: calc(100% - 30px);
+    width: 110%;
+    transform: translateY(45px) rotate(1.5deg);
+    background-color: hsl(0, 88%, 44%);
+    z-index: -2;
+}
+
+/* On screens that are 1400px wide or less */
+@media (max-width: 1400px) {
+    .menu-button {
+        display: block;
+    }
+
+    #navbar,
+    #navbar-bg {
+        top: 0;
+        height: 100%;
+        width: 200px;
+        left: auto;
+    }
+
+    #navbar {
+        padding-top: 120px;
+        transform: rotate(0);
+        flex-direction: column;
+    }
+
+    #navbar-bg {
+        right: -200px;
+        transform: rotate(0);
+        box-shadow: 0 0 10px 5px hsl(0, 0%, 10%);
+    }
+
+    #menu-toggle:checked ~ #navbar-bg {
+        right: 0;
+    }
+
+    #menu-toggle:checked ~ .menu-button {
+        text-decoration: underline;
+    }
 }
