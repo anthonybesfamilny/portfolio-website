@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viweport" content="width=device-width, initial-scale=1.0">
+        <title>Quickipe</title>
+        <link rel="icon" href="favicon.ico">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/index.css">
+        <script src="js/main.js" defer></script>
+    </head>
+
+    <body>
+        <header></header>
+
+        <nav>
+            <h1>Quickipe</h1>
+            <p>Get recipes quick!</p>
+        </nav>
+
+        <main>
+            <section id="add-recipe">
+                <h1>Add your own recipe!</h1>
+                <button class="button" onclick="toggleRecipeForm()">+</button>
+            </section>
+
+            <section id="recipe-form-container" class="hidden">
+                <button class="button close-button" onclick="toggleRecipeForm()">x</button>
+                <form id="recipe-form">
+                    <div id="recipe-form-content">
+                        <section id="recipe-name">
+                            <label>Recipe Name</label>
+                            <input type="text" id="name" required>
+                        </section>
+                        <hr>
+                        <section id="recipe-description">
+                            <label>Description</label>
+                            <textarea id="description" class="form-textarea" required></textarea>
+                        </section>
+                        <hr>
+
+                        <section id="recipe-blog">
+                            <label>Blog</label>
+                            <textarea id="blog" class="form-textarea"></textarea>
+                        </section>
+                        <hr>
+
+                        <section id="recipe-ingredients">
+                            <label>Ingredients</label>
+                            <div id="ingredient-list">
+                                <input type="text" required>
+                                <input type="text" required>
+                            </div>
+                            <button id="ingredient-button" type="button">Add Ingredient</button>
+                        </section>
+                        <hr>
+
+                        <section id="recipe-steps">
+                            <label>Steps</label>
+                            <div id="step-list">
+                                <input type="text" required>
+                            </div>
+                            <button id="step-button" type="button">Add Step</button>
+                        </section>
+                        <hr>
+
+                        <section id="recipe-difficulty">
+                            <label>Recipe Difficulty</label>
+                            <select id="difficulty" required>
+                                <option value="" disabled selected>Select Difficulty</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </section>
+                        <hr>
+
+                        <section>
+                            <label>Submit</label>
+                            <button id="submit-button" type="submit">Submit Recipe</button>
+                        </section>
+                    </div>
+                    <div class="scroll-shadow"></div>
+                    <div class="scroll-shadow-top"></div>
+                </form>
+            </section>
+
+            <hr>
+
+            <section id="recipes">
+                <h1>Recipes</h1>
+                <div id="recipe-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Quickipe &#xA9; 2026 All rights reserved </p>
+        </footer>
+    </body>
+</html>

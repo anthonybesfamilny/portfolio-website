@@ -1,0 +1,11 @@
+#recipe {
+    padding: 30px;
+    gap: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    white-space: pre-line;
+}

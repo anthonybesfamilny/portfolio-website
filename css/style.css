@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+/* nav */
+nav {
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: cadetblue;
+}
+
+/* add recipe */
+#add-recipe {
+    height: 200px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+}
+
+/* recipe form */
+#recipe-form-container {
+    height: 100%;
+    width: 100%;
+
+    position: fixed;
+    top: 0;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background-color: hsla(0, 0%, 0%, 0.5);
+}
+
+#recipe-form {
+    height: 700px;
+    width: 600px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    box-sizing: border-box;
+
+    background-color: hsl(0 0 90);
+    box-shadow: 0 0 20px 3px;
+    border-radius: 15px;
+    border: solid hsl(0 0 0);
+
+    overflow-y: auto;
+}
+
+#recipe-form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#recipe-form-content > section {
+    gap: 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-textarea {
+    max-width: 550px;
+    min-width: 550px;
+    width: 100%;
+    min-height: 70px;
+    height: 70px;
+}
+
+/* recipe form shadow */
+.scroll-shadow {
+    width: 594px;
+    height: 50px;
+
+    position: fixed;
+    display: flex;
+    align-self: center;
+
+    transform: translateY(634px);
+    pointer-events: none;
+    /* background-color: cyan; */
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(transparent, hsl(0 0 50));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.scroll-shadow-top {
+    width: 594px;
+    height: 50px;
+
+    position: fixed;
+    display: flex;
+    align-self: center;
+
+    transform: translateY(-10px);
+    pointer-events: none;
+    /* background-color: cyan; */
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(hsl(0 0 50), transparent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* recipe holder */
+#recipes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#recipe-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#recipes h1 {
+    padding: 20px;
+}
+
+/* recipe box */
+.recipe-box {
+    margin: 10px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: hsl(0 0 90);
+    border: solid hsl(0 0 0);
+    border-radius: 15px;
+
+    cursor: pointer;
+}
+
+.recipe-box:hover {
+    background-color: hsl(0 0 100);
+}
+
+/* buttons */
+#submit-button {
+    margin-bottom: 15px;
+}
+
+.close-button {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+}
+
+.button {
+    height: 50px;
+    width: 50px;
+
+    background-color: hsl(0 0 90);
+    border-radius: 10px;
+    border: solid hsl(0 0 0);
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: hsl(0 0 100);
+}
+
+/* footer */
+footer {
+    width: 100%;
+    height: 100px;
+
+    /* position: fixed; */
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: cadetblue;
+}
